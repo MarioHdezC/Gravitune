@@ -7,6 +7,7 @@
 
 import AppKit
 import CoreGraphics
+import Foundation
 import NowPlaying
 import Observation
 import Testing
@@ -33,6 +34,16 @@ final class FakeDisplayRouter: DisplayRouting {
     var selectedDisplayID: CGDirectDisplayID?
 
     func run(makeStageView: @escaping @MainActor () -> NSView) async {}
+}
+
+final class FakeReleaseProvider: ReleaseProviding {
+    /// The check fails while it's nil.
+    var latest: AppVersion?
+
+    func latestVersion() async throws -> AppVersion {
+        guard let latest else { throw URLError(.notConnectedToInternet) }
+        return latest
+    }
 }
 
 extension NowPlayingTrack {

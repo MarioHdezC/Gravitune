@@ -34,12 +34,32 @@
         }
       }
     },
+    "Dismiss": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descartar"
+          }
+        }
+      }
+    },
     "Display": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Pantalla"
+          }
+        }
+      }
+    },
+    "Download": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargar"
           }
         }
       }
@@ -59,6 +79,16 @@
     },
     "Gravitune": {
       "shouldTranslate": false
+    },
+    "Gravitune %@ is available": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravitune %@ está disponible"
+          }
+        }
+      }
     },
     "Hide Controls": {
       "localizations": {

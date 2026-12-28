@@ -20,6 +20,7 @@
 - **Playback controls:** play, pause, skip, seek, shuffle, repeat and volume.
 - **Made for the big screen:** send the visual to a TV over HDMI or AirPlay while controlling it from your Mac.
 - **Stays awake:** keeps the display on while music is playing.
+- **Update notice:** tells you when there's a new version to download.
 - **Localized:** available in English and Spanish.
 
 The visual reacts to the artwork, not to the audio: Gravitune doesn't capture or analyze sound.
@@ -64,7 +65,7 @@ The app follows MVVM, with the reusable engine in a local Swift package:
 gravitune/
 ├── App/          Entry point and menu commands
 ├── Models/       Plain data types
-├── Services/     Display routing and sleep prevention
+├── Services/     Display routing, sleep prevention and update checks
 ├── ViewModels/   Observable state and logic, one per feature
 ├── Views/        SwiftUI layout and transient UI state
 └── Resources/    Assets, app icon and string catalogs
@@ -106,6 +107,9 @@ can be merged.
 Gravitune has no accounts or analytics. It reads the current track from your player and downloads
 its artwork from the link the player provides. When there's no artwork, it searches for it using
 the artist and album name in the public iTunes Search API.
+
+When it opens, and once a day while it's running, it asks GitHub for the latest version. The request
+includes no information about you or your music.
 
 ## License
 

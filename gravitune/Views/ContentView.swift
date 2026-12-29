@@ -35,9 +35,11 @@ struct ContentView: View {
                 if let display = viewModel.display.selectedDisplay {
                     ExternalDisplayBanner(display: display, onReturn: viewModel.display.returnToThisDisplay)
                 }
+#if !APPSTORE
                 if let version = viewModel.update.availableVersion {
                     UpdateBanner(version: version, onDismiss: viewModel.update.dismiss)
                 }
+#endif
             }
             .padding(.top, 44)
         }
@@ -85,6 +87,7 @@ private struct ExternalDisplayBanner: View {
     }
 }
 
+#if !APPSTORE
 private struct UpdateBanner: View {
     let version: AppVersion
     let onDismiss: () -> Void
@@ -109,6 +112,7 @@ private struct UpdateBanner: View {
         .shadow(color: .black.opacity(0.5), radius: 6, y: 1)
     }
 }
+#endif
 
 #Preview {
     ContentView(viewModel: AppViewModel())

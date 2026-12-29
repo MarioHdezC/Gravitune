@@ -5,6 +5,8 @@
 //  Created by Mario Hernández Corral on 29/12/2026.
 //
 
+// The App Store delivers its own updates and doesn't allow other mechanisms.
+#if !APPSTORE
 import Foundation
 
 /// A version made of numbers separated by dots, such as 1.2.0.
@@ -53,3 +55,4 @@ nonisolated extension AppVersion: CustomStringConvertible {
         components.map(String.init).joined(separator: ".")
     }
 }
+#endif

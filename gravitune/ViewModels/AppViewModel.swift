@@ -17,7 +17,9 @@ final class AppViewModel {
     let dock: DockViewModel
     let settings: VisualSettingsViewModel
     let display: DisplayViewModel
+#if !APPSTORE
     let update: UpdateViewModel
+#endif
 
     private let sleepBlocker = DisplaySleepBlocker()
 
@@ -28,7 +30,9 @@ final class AppViewModel {
         dock = DockViewModel()
         settings = VisualSettingsViewModel(renderer: renderer)
         display = DisplayViewModel()
+#if !APPSTORE
         update = UpdateViewModel()
+#endif
     }
 
     /// Runs the app's background work until the task is cancelled.
@@ -36,7 +40,9 @@ final class AppViewModel {
         await withDiscardingTaskGroup { group in
             group.addTask { await self.nowPlaying.run() }
             group.addTask { await self.display.run(makeStageView: makeStageView) }
+#if !APPSTORE
             group.addTask { await self.update.run() }
+#endif
             group.addTask { await self.keepDisplayAwakeWhileMusicPlays() }
         }
     }

@@ -5,6 +5,8 @@
 //  Created by Mario Hernández Corral on 29/12/2026.
 //
 
+// The App Store delivers its own updates and doesn't allow other mechanisms.
+#if !APPSTORE
 import Foundation
 
 protocol ReleaseProviding {
@@ -40,3 +42,4 @@ struct GitHubReleaseClient: ReleaseProviding {
         return version
     }
 }
+#endif

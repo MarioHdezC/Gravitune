@@ -48,6 +48,9 @@ Requires Xcode 27 or later.
 To create a signed and notarized disk image, run `scripts/release.sh <version>`.
 The script explains what it needs.
 
+The `gravitune-appstore` scheme archives the App Store variant. It uses the `AppStore` build
+configuration, which leaves out the update notice because the App Store delivers its own updates.
+
 ## Keyboard shortcuts
 
 | Shortcut | Action |
@@ -109,7 +112,7 @@ its artwork from the link the player provides. When there's no artwork, it searc
 the artist and album name in the public iTunes Search API.
 
 When it opens, and once a day while it's running, it asks GitHub for the latest version. The request
-includes no information about you or your music.
+includes no information about you or your music. The App Store variant doesn't make this request.
 
 ## License
 
